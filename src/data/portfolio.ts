@@ -98,7 +98,7 @@ export interface LensConfig {
   resumeHighlights: string[];
 }
 
-export const SITE_URL = "https://arghyalabs.vercel.app";
+export const SITE_URL = "https://arghya-portfolio-phi.vercel.app";
 
 export const PROFILE = {
   name: "Arghya Ghosh",
