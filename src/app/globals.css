@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="paper"] {
+  --bg-canvas: #f9fafb;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f3f4f6;
+  --border-hairline: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --accent-clinical: #1f3a5f;
+  --accent-clinical-soft: rgba(31, 58, 95, 0.08);
+  --accent-emerald: #0f766e;
+  --accent-emerald-soft: rgba(15, 118, 110, 0.1);
+  --accent-amber: #b45309;
+  --accent-amber-soft: rgba(180, 83, 9, 0.1);
+  --grid-line: rgba(17, 24, 39, 0.04);
+}
+
+[data-theme="lab-dark"] {
+  --bg-canvas: #0b0f14;
+  --bg-surface: #111720;
+  --bg-surface-muted: #161e29;
+  --border-hairline: #1f2937;
+  --border-strong: #334155;
+  --text-primary: #f3f4f6;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-clinical: #93c5fd;
+  --accent-clinical-soft: rgba(147, 197, 253, 0.12);
+  --accent-emerald: #2dd4bf;
+  --accent-emerald-soft: rgba(45, 212, 191, 0.12);
+  --accent-amber: #fbbf24;
+  --accent-amber-soft: rgba(251, 191, 36, 0.12);
+  --grid-line: rgba(243, 244, 246, 0.035);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-clinical: var(--accent-clinical);
+  --color-clinical-soft: var(--accent-clinical-soft);
+  --color-emerald-signal: var(--accent-emerald);
+  --color-emerald-soft: var(--accent-emerald-soft);
+  --color-amber-signal: var(--accent-amber);
+  --color-amber-soft: var(--accent-amber-soft);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle Swiss archival paper grid */
+.archival-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle hero RK4 / Molecular morph animation */
+@keyframes pulseSignal {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-signal-dot {
+  animation: pulseSignal 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-rk4-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-signal-dot,
+  .animate-rk4-flow {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print optimization for Resume Specification Sheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
