@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ExternalLink, Filter, GitBranch, Layers, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Filter, GitBranch, Layers, Maximize2, X } from "lucide-react";
 import {
   PROJECT_FILTERS,
   PROJECTS,
@@ -35,6 +35,7 @@ export function PipelineModule() {
     setSelectedProject,
     highlightedSkillProjectSlugs,
     setHighlightedSkillProjectSlugs,
+    openLightbox,
   } = usePortfolio();
   const [activeFilter, setActiveFilter] = useState<ProjectFilterCategory>("All Projects");
 
@@ -201,19 +202,34 @@ export function PipelineModule() {
                     <div className="p-4 pb-0">
                       {previewImage ? (
                         <div className="border border-hairline bg-canvas overflow-hidden">
-                          <div className="px-2.5 py-1 border-b border-hairline flex items-center justify-between bg-surface-muted/50">
+                          <div className="px-2.5 py-1 border-b border-hairline flex items-center justify-between gap-2 bg-surface-muted/50">
                             <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-signal">
-                              ACTUAL UI SCREENSHOT
+                              UI GALLERY • {project.screenshots.length} VIEWS
                             </span>
-                            <span className="font-mono text-[9px] text-ink-muted">PNG</span>
+                            <button
+                              type="button"
+                              onClick={() => openLightbox(project.screenshots, 0, project.name)}
+                              className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-clinical hover:underline cursor-pointer"
+                              aria-label={`Open ${project.name} screenshots in full screen`}
+                            >
+                              <Maximize2 className="w-2.5 h-2.5" />
+                              <span>Full Screen</span>
+                            </button>
                           </div>
-                          <Image
-                            src={previewImage.src}
-                            alt={previewImage.alt}
-                            width={800}
-                            height={450}
-                            className="w-full h-36 object-cover object-top block"
-                          />
+                          <button
+                            type="button"
+                            onClick={() => openLightbox(project.screenshots, 0, project.name)}
+                            className="block w-full text-left cursor-zoom-in"
+                            aria-label={`Inspect ${project.name} screenshot in full screen`}
+                          >
+                            <Image
+                              src={previewImage.src}
+                              alt={previewImage.alt}
+                              width={1280}
+                              height={720}
+                              className="w-full h-36 object-cover object-top block"
+                            />
+                          </button>
                         </div>
                       ) : project.schematicType ? (
                         <ProjectSchematicSvg type={project.schematicType} compact />

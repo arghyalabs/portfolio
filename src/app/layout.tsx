@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PortfolioProvider } from "@/components/PortfolioContext";
+import { ImageLightbox } from "@/components/ImageLightbox";
 import { PROFILE, SITE_URL } from "@/data/portfolio";
 
 const instrumentSerif = Instrument_Serif({
@@ -131,7 +132,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-canvas text-ink">
-        <PortfolioProvider>{children}</PortfolioProvider>
+        <PortfolioProvider>
+          {children}
+          <ImageLightbox />
+        </PortfolioProvider>
       </body>
     </html>
   );

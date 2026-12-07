@@ -1,12 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AlertCircle, ArrowLeft, CheckCircle2, ExternalLink, FileCode2, GitBranch } from "lucide-react";
 import { PROJECTS, PROFILE } from "@/data/portfolio";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { ProjectSchematicSvg } from "@/components/ProjectSchematicSvg";
+import { ProjectScreenshotGallery } from "@/components/ProjectScreenshotGallery";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -83,29 +83,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {/* Architecture Diagram */}
         <ArchitectureDiagram steps={project.architectureSteps} projectName={project.name} />
 
-        {/* Real Screenshots or Honest Architectural Schematic + CLI Transcript */}
+        {/* Real Screenshots Gallery or Honest Architectural Schematic + CLI Transcript */}
         {project.screenshots.length > 0 ? (
-          <section className="space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-ink-muted">
-              Verified Application Screenshots
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {project.screenshots.map((shot) => (
-                <figure key={shot.src} className="border border-hairline bg-surface overflow-hidden">
-                  <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={960}
-                    height={540}
-                    className="w-full h-56 object-cover object-top block"
-                  />
-                  <figcaption className="px-3.5 py-2.5 border-t border-hairline font-mono text-[11px] text-ink-muted">
-                    {shot.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
+          <ProjectScreenshotGallery
+            screenshots={project.screenshots}
+            projectName={project.name}
+          />
         ) : project.schematicType ? (
           <ProjectSchematicSvg type={project.schematicType} />
         ) : null}

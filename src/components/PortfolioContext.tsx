@@ -1,9 +1,15 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
-import { ProjectItem, RecruiterLens } from "@/data/portfolio";
+import { ProjectItem, ProjectScreenshot, RecruiterLens } from "@/data/portfolio";
 
 export type ThemeMode = "paper" | "lab-dark";
+
+export interface LightboxState {
+  images: ProjectScreenshot[];
+  index: number;
+  projectName: string;
+}
 
 const THEME_STORAGE_KEY = "arghya-portfolio-theme";
 const THEME_EVENT = "arghya-theme-change";
@@ -44,6 +50,10 @@ interface PortfolioContextValue {
   setResumeModalOpen: (open: boolean) => void;
   highlightedSkillProjectSlugs: string[] | null;
   setHighlightedSkillProjectSlugs: (slugs: string[] | null) => void;
+  lightbox: LightboxState | null;
+  openLightbox: (images: ProjectScreenshot[], index: number, projectName: string) => void;
+  setLightboxIndex: (index: number) => void;
+  closeLightbox: () => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
@@ -55,6 +65,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
   const [highlightedSkillProjectSlugs, setHighlightedSkillProjectSlugs] = useState<string[] | null>(null);
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -71,6 +82,23 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     window.dispatchEvent(new Event(THEME_EVENT));
   };
 
+  const openLightbox = (images: ProjectScreenshot[], index: number, projectName: string) => {
+    if (!images.length) return;
+    const bounded = Math.max(0, Math.min(index, images.length - 1));
+    setLightbox({ images, index: bounded, projectName });
+  };
+
+  const setLightboxIndex = (index: number) => {
+    setLightbox((prev) => {
+      if (!prev) return null;
+      const total = prev.images.length;
+      const wrapped = ((index % total) + total) % total;
+      return { ...prev, index: wrapped };
+    });
+  };
+
+  const closeLightbox = () => setLightbox(null);
+
   return (
     <PortfolioContext.Provider
       value={{
@@ -86,6 +114,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         setResumeModalOpen,
         highlightedSkillProjectSlugs,
         setHighlightedSkillProjectSlugs,
+        lightbox,
+        openLightbox,
+        setLightboxIndex,
+        closeLightbox,
       }}
     >
       {children}

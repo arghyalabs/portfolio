@@ -284,12 +284,17 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/projects/biotool-dashboard.png",
         alt: "BioTool Pro dashboard displaying DNA Analysis, Restriction Sites, Primer Design, and ORF Finder modules",
-        caption: "Actual repository screenshot: BioTool Pro main toolkit dashboard.",
+        caption: "BioTool Pro main toolkit dashboard.",
       },
       {
         src: "/images/projects/biotool-results.png",
         alt: "BioTool Pro DNA Sequence Analyzer showing length, GC content, melting temperature, reverse complement, and motif detection",
-        caption: "Actual repository screenshot: DNA Sequence Analyzer output with Excel/PDF export controls.",
+        caption: "DNA Sequence Analyzer output with Excel/PDF export controls.",
+      },
+      {
+        src: "/images/projects/biotool-fullpage.png",
+        alt: "BioTool Pro full navigation sidebar featuring DNA Analyzer, Restriction Finder, Primer Design, ORF Finder, Protein Translator, and Batch Analyzer",
+        caption: "Full BioTool Pro module sidebar & DNA Analyzer workspace.",
       },
     ],
   },
@@ -369,12 +374,27 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/projects/pharmix-repurpose.png",
         alt: "Pharmix.Analyzer Repurpose Explorer showing confidence filters and Neo4j score profiles",
-        caption: "Actual repository screenshot: Repurpose Explorer workspace with score profile selection.",
+        caption: "Repurpose Explorer workspace with score profile selection.",
       },
       {
         src: "/images/projects/pharmix-transcriptomics.png",
         alt: "Pharmix.Analyzer Transcriptomic Reversal Lab comparing GEO disease signatures with LINCS compound profiles",
-        caption: "Actual repository screenshot: Transcriptomic Reversal Lab parameter interface.",
+        caption: "Transcriptomic Reversal Lab parameter interface.",
+      },
+      {
+        src: "/images/projects/pharmix-hypothesis.png",
+        alt: "Pharmix.Analyzer Explainable AI Hypothesis Generation Engine showing confidence metrics and biological query composer",
+        caption: "Hypothesis Generation Engine & biological query composer.",
+      },
+      {
+        src: "/images/projects/pharmix-semantic.png",
+        alt: "Pharmix.Analyzer Semantic Vector Search workspace over offline-first sentence embeddings for papers, targets, and pathways",
+        caption: "Semantic Vector Search across literature, targets, and pathways.",
+      },
+      {
+        src: "/images/projects/pharmix-analyzer.png",
+        alt: "Pharmix.Analyzer Drug Analyzer interface for resolving molecular targets via live adapter or Neo4j graph",
+        caption: "Drug Analyzer target-resolution search controls.",
       },
     ],
   },
@@ -478,12 +498,27 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/projects/sutrix-dashboard.png",
         alt: "SUTRIX Scientific Operating Dashboard displaying ecotoxicity endpoint distribution, measurement units, completeness scan, and live diagnostics",
-        caption: "Actual application screenshot: SUTRIX Visual Dashboard & Live Diagnostics.",
+        caption: "SUTRIX Scientific Operating Dashboard & Live Diagnostics.",
       },
       {
         src: "/images/projects/sutrix-qsar.png",
         alt: "SUTRIX QSAR and Modeling Pipeline view showing pipeline progress, model parameters, and diagnostic recommendations",
-        caption: "Actual application screenshot: SUTRIX QSAR Readiness & Diagnostics Pipeline.",
+        caption: "SUTRIX QSAR Readiness & Diagnostics Pipeline.",
+      },
+      {
+        src: "/images/projects/sutrix-table.png",
+        alt: "SUTRIX interactive data grid showing ecotoxicity dataset with SMILES strings, CAS numbers, species, and formula bar",
+        caption: "Interactive Ecotoxicity Table Grid with SMILES & CAS curation.",
+      },
+      {
+        src: "/images/projects/sutrix-clinical.png",
+        alt: "SUTRIX Clinical Trial Survival Workbench displaying Cox forest hazard ratios and Kaplan-Meier survival curves",
+        caption: "Clinical Trial Survival Workbench (Cox Forest Plot & Kaplan-Meier).",
+      },
+      {
+        src: "/images/projects/sutrix-charts.png",
+        alt: "SUTRIX Visualization Studio displaying bivariate correlation scatter matrix and Pearson statistical summary",
+        caption: "Visualization Studio with Correlation Scatter Matrix & Pearson stats.",
       },
     ],
     schematicType: "sutrix",
@@ -585,12 +620,17 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/projects/synteny-dag.png",
         alt: "Synteny visual DAG workflow builder connecting Sequence Input, ESMFold, DiffDock, and Results Output nodes",
-        caption: "Actual application screenshot: Synteny Visual DAG Workflow Canvas.",
+        caption: "Synteny Visual DAG Workflow Canvas.",
       },
       {
         src: "/images/projects/synteny-results.png",
         alt: "Synteny completed pipeline execution showing 3D View, residue alignment, contact map, pLDDT metrics, console output, and downloadable artifacts",
-        caption: "Actual application screenshot: Completed Pipeline Execution, 3D View & Provenance Logs.",
+        caption: "Completed Pipeline Execution, 3D View, Contact Map & Provenance Logs.",
+      },
+      {
+        src: "/images/projects/synteny-landing.png",
+        alt: "Synteny landing page displaying the 5-stage computational biology workflow execution overview",
+        caption: "Synteny Landing Hub & 5-Stage Computational Workflow Overview.",
       },
     ],
     schematicType: "synteny",
@@ -683,12 +723,22 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/images/projects/bindlab-3d.png",
         alt: "BindLab 3D molecular workspace rendering protein receptor cartoon ribbons and docked ligand conformations",
-        caption: "Actual application screenshot: BindLab 3D Protein-Ligand Visualization Workspace.",
+        caption: "BindLab 3D Protein-Ligand Visualization Workspace.",
+      },
+      {
+        src: "/images/projects/bindlab-molstar.png",
+        alt: "BindLab 3D Viewer showing HIV-1 Protease 1HSG with Molstar rendering settings and clipping controls",
+        caption: "HIV-1 Protease (1HSG) 3D Viewer & Mol* Camera/Clipping Controls.",
       },
       {
         src: "/images/projects/bindlab-ligand.png",
         alt: "BindLab Ligand Designer showing SMILES entry, 2D chemical structure, and RDKit molecular descriptors (MW, LogP, TPSA, HBD/HBA)",
-        caption: "Actual application screenshot: BindLab SMILES Ligand Editor & Descriptor Telemetry.",
+        caption: "BindLab SMILES Ligand Editor & Descriptor Telemetry.",
+      },
+      {
+        src: "/images/projects/bindlab-ibuprofen.png",
+        alt: "BindLab 2D structure canvas rendering Ibuprofen SMILES with interactive 15-atom molecular map",
+        caption: "Interactive Atom Map & 2D Ligand Structure Canvas (Ibuprofen).",
       },
     ],
     schematicType: "bindlab",

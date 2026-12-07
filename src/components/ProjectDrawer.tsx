@@ -2,11 +2,11 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { AlertCircle, CheckCircle2, ExternalLink, FileCode2, GitBranch, X } from "lucide-react";
 import { usePortfolio } from "./PortfolioContext";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { ProjectSchematicSvg } from "./ProjectSchematicSvg";
+import { ProjectScreenshotGallery } from "./ProjectScreenshotGallery";
 
 export function ProjectDrawer() {
   const { selectedProject, setSelectedProject } = usePortfolio();
@@ -67,29 +67,12 @@ export function ProjectDrawer() {
             projectName={selectedProject.name}
           />
 
-          {/* Real Screenshots or Honest Architectural Schematic + CLI Transcript */}
+          {/* Real Screenshots Gallery or Honest Architectural Schematic + CLI Transcript */}
           {selectedProject.screenshots.length > 0 ? (
-            <div className="space-y-3">
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-                Verified Application Screenshots
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {selectedProject.screenshots.map((shot) => (
-                  <figure key={shot.src} className="border border-hairline bg-canvas overflow-hidden">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={800}
-                      height={450}
-                      className="w-full h-44 object-cover object-top block"
-                    />
-                    <figcaption className="px-3 py-2 border-t border-hairline font-mono text-[10px] text-ink-muted">
-                      {shot.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
+            <ProjectScreenshotGallery
+              screenshots={selectedProject.screenshots}
+              projectName={selectedProject.name}
+            />
           ) : selectedProject.schematicType ? (
             <ProjectSchematicSvg type={selectedProject.schematicType} />
           ) : null}
