@@ -3,8 +3,19 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ExternalLink, Filter, GitBranch, Layers, Maximize2, X } from "lucide-react";
 import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Filter,
+  GitBranch,
+  Layers,
+  Maximize2,
+  X,
+} from "lucide-react";
+import {
+  OperationalStatus,
   PROJECT_FILTERS,
   PROJECTS,
   ProjectFilterCategory,
@@ -27,6 +38,19 @@ function statusBadgeStyle(status: ReproStatus) {
   }
 }
 
+function operationalBadgeStyle(status: OperationalStatus) {
+  switch (status) {
+    case "Operational":
+      return "border-emerald-signal/40 bg-emerald-soft text-emerald-signal";
+    case "Partially Operational":
+      return "border-clinical/35 bg-clinical-soft text-clinical";
+    case "Research Architecture":
+      return "border-amber-signal/40 bg-amber-soft text-amber-signal";
+    default:
+      return "border-hairline bg-canvas text-ink-muted";
+  }
+}
+
 export function PipelineModule() {
   const {
     lens,
@@ -38,6 +62,7 @@ export function PipelineModule() {
     openLightbox,
   } = usePortfolio();
   const [activeFilter, setActiveFilter] = useState<ProjectFilterCategory>("All Projects");
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
 
   const visibleProjects = useMemo(() => {
     return PROJECTS.filter((project) => {
@@ -51,6 +76,10 @@ export function PipelineModule() {
 
   const handleOpenSheet = (project: ProjectItem) => {
     setSelectedProject(project);
+  };
+
+  const toggleContribution = (id: string) => {
+    setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -68,11 +97,12 @@ export function PipelineModule() {
               Independent Projects &amp; Technical Development
             </h2>
             <p className="text-sm text-ink-secondary leading-relaxed">
-              Organized as a 5-stage computational drug discovery &amp; systems biology pipeline. Hover any repository node to illuminate its exact stack in the{" "}
+              Organized as a 5-stage computational biology &amp; pharmaceutical R&amp;D pipeline. Expand{" "}
+              <span className="font-mono text-xs text-ink">My Contribution</span> on any card, click any screenshot for lossless full screen, or hover a repository to illuminate its stack in the{" "}
               <a href="#skills" className="underline decoration-hairline-strong hover:text-clinical">
                 Skills Index
-              </a>{" "}
-              below, or click to inspect its Specification Sheet.
+              </a>
+              .
             </p>
           </div>
 
@@ -124,7 +154,7 @@ export function PipelineModule() {
           )}
         </div>
 
-        {/* Connected 5-Stage Pipeline Ribbon (Visual Roadmap Indicator) */}
+        {/* Connected 5-Stage Pipeline Ribbon */}
         <div className="hidden lg:grid grid-cols-5 border border-hairline bg-surface divide-x divide-hairline">
           {[
             { stage: "STAGE 01", title: "Sequence & Target Prep", repo: "BioTool Pro" },
@@ -160,10 +190,11 @@ export function PipelineModule() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
             {visibleProjects.map((project) => {
               const matchesLens = lens === "all" || project.lenses.includes(lens);
               const isHovered = hoveredProject?.id === project.id;
+              const isExpanded = Boolean(expandedCards[project.id]);
               const previewImage = project.screenshots[0];
 
               return (
@@ -175,7 +206,7 @@ export function PipelineModule() {
                   onBlur={() => setHoveredProject(null)}
                   className={`group border bg-surface flex flex-col justify-between transition-all duration-200 ${
                     project.featured
-                      ? "border-hairline-strong"
+                      ? "border-emerald-signal/45 ring-1 ring-emerald-signal/15"
                       : "border-hairline"
                   } ${
                     isHovered ? "border-clinical shadow-sm" : "hover:border-hairline-strong"
@@ -198,7 +229,7 @@ export function PipelineModule() {
                       </span>
                     </div>
 
-                    {/* Visual Area: Real Screenshot OR Honest Schematic */}
+                    {/* Visual Area */}
                     <div className="p-4 pb-0">
                       {previewImage ? (
                         <div className="border border-hairline bg-canvas overflow-hidden">
@@ -238,22 +269,29 @@ export function PipelineModule() {
 
                     {/* Card Body */}
                     <div className="p-4 space-y-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <h3 className="font-serif text-2xl text-ink leading-tight">
                               {project.name}
                             </h3>
                             {project.featured && (
-                              <span className="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-clinical/30 bg-clinical-soft text-clinical">
-                                Core
+                              <span className="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 border border-emerald-signal/40 bg-emerald-soft text-emerald-signal font-semibold">
+                                FEATURED
                               </span>
                             )}
                           </div>
-                          <p className="font-mono text-[10px] text-ink-muted mt-0.5">
-                            {project.stageTitle} • {project.primaryCategory}
-                          </p>
+                          <span
+                            className={`px-1.5 py-0.5 border font-mono text-[9px] tracking-wider ${operationalBadgeStyle(
+                              project.operationalStatus
+                            )}`}
+                          >
+                            {project.operationalStatus}
+                          </span>
                         </div>
+                        <p className="font-mono text-[10px] text-ink-muted">
+                          {project.stageTitle} • {project.primaryCategory}
+                        </p>
                       </div>
 
                       <p className="text-xs sm:text-[13px] text-ink-secondary leading-relaxed">
@@ -261,7 +299,7 @@ export function PipelineModule() {
                       </p>
 
                       {/* 3–6 Technology Badges */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
                         {project.techStack.slice(0, 6).map((tech) => (
                           <span
                             key={tech}
@@ -270,6 +308,70 @@ export function PipelineModule() {
                             {tech}
                           </span>
                         ))}
+                      </div>
+
+                      {/* Expandable My Contribution & Technical Approach */}
+                      <div className="border border-hairline bg-canvas">
+                        <button
+                          type="button"
+                          onClick={() => toggleContribution(project.id)}
+                          aria-expanded={isExpanded}
+                          className="w-full px-3 py-2 flex items-center justify-between gap-2 text-left font-mono text-[10px] uppercase tracking-wider text-clinical font-semibold hover:bg-surface-muted/60 transition-colors cursor-pointer"
+                        >
+                          <span>My Contribution &amp; Technical Approach</span>
+                          {isExpanded ? (
+                            <ChevronUp className="w-3.5 h-3.5 shrink-0" />
+                          ) : (
+                            <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+                          )}
+                        </button>
+
+                        {isExpanded && (
+                          <div className="px-3 pb-3 pt-2 border-t border-hairline space-y-2 text-[11px] text-ink-secondary leading-relaxed">
+                            <div>
+                              <span className="font-mono text-[9px] uppercase tracking-wider text-ink-muted block">
+                                Problem
+                              </span>
+                              <p>{project.contribution.problem}</p>
+                            </div>
+                            <div>
+                              <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-signal block">
+                                My Contribution
+                              </span>
+                              <p>{project.contribution.myContribution}</p>
+                            </div>
+                            <div>
+                              <span className="font-mono text-[9px] uppercase tracking-wider text-ink-muted block">
+                                Scientific Methodology
+                              </span>
+                              <p>{project.contribution.scientificMethodology}</p>
+                            </div>
+                            <div>
+                              <span className="font-mono text-[9px] uppercase tracking-wider text-ink-muted block">
+                                Technical Implementation
+                              </span>
+                              <p>{project.contribution.technicalImplementation}</p>
+                            </div>
+                            <div>
+                              <span className="font-mono text-[9px] uppercase tracking-wider text-ink-muted block">
+                                Evidence
+                              </span>
+                              <p>{project.contribution.evidence}</p>
+                            </div>
+                            <div>
+                              <span className="font-mono text-[9px] uppercase tracking-wider text-amber-signal block">
+                                Limitations
+                              </span>
+                              <p>{project.contribution.limitations}</p>
+                            </div>
+                            <div>
+                              <span className="font-mono text-[9px] uppercase tracking-wider text-clinical block">
+                                Future Improvements
+                              </span>
+                              <p>{project.contribution.futureImprovements}</p>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -281,7 +383,7 @@ export function PipelineModule() {
                       onClick={() => handleOpenSheet(project)}
                       className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-clinical hover:underline cursor-pointer"
                     >
-                      <span>Spec Sheet</span>
+                      <span>View Details</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
 

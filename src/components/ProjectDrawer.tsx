@@ -43,6 +43,8 @@ export function ProjectDrawer() {
               <span>{selectedProject.catalogId}</span>
               <span>•</span>
               <span className="text-emerald-signal">{selectedProject.reproStatus}</span>
+              <span>•</span>
+              <span>{selectedProject.operationalStatus}</span>
             </div>
             <h2 id="spec-sheet-title" className="font-serif text-2xl sm:text-3xl text-ink mt-1">
               {selectedProject.fullName}
@@ -152,6 +154,31 @@ export function ProjectDrawer() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* My Contribution & Technical Approach */}
+          <div className="border border-emerald-signal/35 bg-canvas p-4 space-y-3">
+            <h3 className="font-mono text-[10px] uppercase tracking-widest text-emerald-signal font-semibold">
+              My Contribution &amp; Technical Approach
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-ink-secondary leading-relaxed">
+              <div>
+                <span className="font-mono text-[9px] uppercase text-ink-muted block">My Contribution</span>
+                <p>{selectedProject.contribution.myContribution}</p>
+              </div>
+              <div>
+                <span className="font-mono text-[9px] uppercase text-ink-muted block">Scientific Methodology</span>
+                <p>{selectedProject.contribution.scientificMethodology}</p>
+              </div>
+              <div>
+                <span className="font-mono text-[9px] uppercase text-ink-muted block">Evidence</span>
+                <p>{selectedProject.contribution.evidence}</p>
+              </div>
+              <div>
+                <span className="font-mono text-[9px] uppercase text-ink-muted block">Future Improvements</span>
+                <p>{selectedProject.contribution.futureImprovements}</p>
+              </div>
+            </div>
           </div>
 
           {/* Scientific Concepts & Stack */}

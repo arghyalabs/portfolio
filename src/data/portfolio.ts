@@ -4,12 +4,23 @@ export type ProjectFilterCategory =
   | "All Projects"
   | "Bioinformatics"
   | "Computational Biology"
-  | "Drug Discovery"
   | "Cheminformatics"
-  | "Biomedical AI"
-  | "Scientific Computing";
+  | "Pharmaceutical R&D"
+  | "Scientific Software";
 
 export type ReproStatus = "CI/CD VERIFIED" | "IN DEVELOPMENT" | "ACTIVE R&D" | "DEPLOYED";
+
+export type OperationalStatus =
+  | "Operational"
+  | "Partially Operational"
+  | "Prototype"
+  | "In Development"
+  | "Research Architecture";
+
+export type ProficiencyTier =
+  | "Practical Experience"
+  | "Project Experience"
+  | "Familiarity / Currently Learning";
 
 export interface ArchitectureNode {
   label: string;
@@ -20,6 +31,16 @@ export interface ProjectScreenshot {
   src: string;
   alt: string;
   caption: string;
+}
+
+export interface ProjectContribution {
+  problem: string;
+  myContribution: string;
+  scientificMethodology: string;
+  technicalImplementation: string;
+  evidence: string;
+  limitations: string;
+  futureImprovements: string;
 }
 
 export interface ProjectItem {
@@ -34,6 +55,7 @@ export interface ProjectItem {
   primaryCategory: string;
   filterCategories: Exclude<ProjectFilterCategory, "All Projects">[];
   reproStatus: ReproStatus;
+  operationalStatus: OperationalStatus;
   featured: boolean;
   lenses: Exclude<RecruiterLens, "all">[];
   shortDescription: string;
@@ -45,9 +67,10 @@ export interface ProjectItem {
   architectureSteps: ArchitectureNode[];
   scientificConcepts: string[];
   techStack: string[];
-  skillTags: string[]; // Canonical skill labels matching SKILL_GROUPS items for live hover highlight
+  skillTags: string[];
   statusAndLimitations: string;
-  screenshots: ProjectScreenshot[]; // Real screenshots from repo/local workspace when available
+  contribution: ProjectContribution;
+  screenshots: ProjectScreenshot[];
   schematicType?: "sutrix" | "synteny" | "bindlab" | "bioforge";
   cliTranscript?: string;
 }
@@ -61,6 +84,12 @@ export interface LedgerEntry {
   metricStamp: string;
   lenses: Exclude<RecruiterLens, "all">[];
   evidenceNote: string;
+  verificationDetails: {
+    classification: string;
+    scope: string[];
+    verificationStatus: string;
+    attachmentSlot?: string;
+  };
 }
 
 export interface CredentialCard {
@@ -71,11 +100,19 @@ export interface CredentialCard {
   detail: string;
   statusPill: string;
   lenses: Exclude<RecruiterLens, "all">[];
+  verificationDetails: {
+    issuer: string;
+    identifiers: string[];
+    areasCovered: string[];
+    verificationNote: string;
+    certificatePath: string | null;
+  };
 }
 
 export interface SkillItem {
   name: string;
   kind: "Language" | "Technique" | "Framework" | "Library" | "Tool" | "Domain";
+  proficiency: ProficiencyTier;
   projectSlugs: string[];
   lenses: Exclude<RecruiterLens, "all">[];
 }
@@ -87,6 +124,13 @@ export interface SkillGroup {
   items: SkillItem[];
 }
 
+export interface CareerInterestArea {
+  code: string;
+  title: string;
+  summary: string;
+  targetRoles: string[];
+}
+
 export interface LensConfig {
   id: RecruiterLens;
   label: string;
@@ -94,7 +138,7 @@ export interface LensConfig {
   description: string;
   resumeTitle: string;
   resumeSubtitle: string;
-  resumePdfPath: string | null; // Set to "/resume/filename.pdf" once static PDF is added in public/resume/
+  resumePdfPath: string | null;
   resumeHighlights: string[];
 }
 
@@ -104,38 +148,39 @@ export const PROFILE = {
   name: "Arghya Ghosh",
   monographName: "ARGHYA GHOSH",
   handle: "arghyalabs",
-  roleTitle: "Bioinformatics & Computational Biology Enthusiast",
+  roleTitle: "Bioinformatics | Computational Biology | Scientific Computing",
   tagline: "Bridging Pharmaceutical Sciences and Computational Biology Through Code.",
-  altTagline: "Pharmaceutical Sciences | Bioinformatics | Computational Biology | Drug Discovery",
+  altTagline: "Bioinformatics | Computational Biology | Pharmaceutical Sciences | Scientific Software Development",
   heroSummary:
-    "Exploring the intersection of biology, pharmaceuticals and computational science through the development of scientific software and bioinformatics tools.",
-  location: "Howrah, West Bengal, India (Global – Remote Ready)",
+    "I build computational tools and data-driven workflows that connect pharmaceutical sciences, biological research and modern software engineering.",
+  availabilityBadge: "OPEN TO ENTRY-LEVEL OPPORTUNITIES",
+  location: "Howrah, West Bengal, India (Remote Ready)",
   languages: "English (Fluent Written & Verbal) • Bengali (Native) • Hindi (Proficient)",
-  status: "Entry-level Professional / Fresher • B.Pharm (2022–2026)",
+  status: "Entry-level Professional / Fresher • B.Pharm Graduate (2022–2026)",
   githubUrl: "https://github.com/arghyalabs",
   linkedinUrl: "https://www.linkedin.com/in/arghya007/",
-  email: "arghyag545@gmail.com" as string | null, // Replace null with your professional email string when ready (e.g. "you@domain.com")
+  email: "arghyag545@gmail.com" as string | null,
   aboutParagraphs: [
-    "My academic foundation is in Pharmaceutical Sciences, complemented by a strong interest in Bioinformatics, Computational Biology and scientific programming.",
-    "I enjoy exploring how computational techniques can solve biological and pharmaceutical problems, from DNA sequence analysis and molecular characterization to protein structure analysis, molecular docking and biomedical data interpretation.",
-    "I develop independent scientific software projects to explore these concepts practically, combining biological knowledge with programming, analytical thinking and computational tools.",
-    "My long-term objective is to contribute to research and innovation in biotechnology, pharmaceutical R&D, computational drug discovery and biomedical informatics.",
+    "My academic foundation is in Pharmaceutical Sciences (B.Pharm, MAKAUT), complemented by practical exploration in Bioinformatics, Computational Biology and scientific software development.",
+    "I enjoy exploring how computational techniques address biological and pharmaceutical problems—from DNA sequence analysis and molecular characterization to protein structure prediction, docking workflows and biomedical data interpretation.",
+    "Through six independent scientific software repositories, I combine pharmaceutical domain knowledge with Python, Rust, FastAPI, RDKit, Biopython and TypeScript.",
+    "I am seeking entry-level opportunities across bioinformatics analysis, cheminformatics, pharmaceutical R&D data analysis, scientific software engineering and biomedical AI evaluation.",
   ],
   aboutHighlights: [
     {
       code: "01",
       title: "Pharmaceutical Foundation",
-      detail: "B.Pharm academic foundation in pharmacology, medicinal chemistry, biochemistry and GMP quality systems.",
+      detail: "B.Pharm coursework in pharmacology, medicinal chemistry, biochemistry, microbiology and GMP QA exposure.",
     },
     {
       code: "02",
       title: "Computational Biology",
-      detail: "Independent projects involving DNA sequence analysis, protein structure prediction, docking and biological modelling.",
+      detail: "Independent projects spanning DNA sequence analysis, protein folding pipelines, docking and biological kinetics.",
     },
     {
       code: "03",
       title: "Scientific Software Development",
-      detail: "Building practical, reproducible research workflows across Python, Rust, FastAPI, RDKit and TypeScript.",
+      detail: "Reproducible analytical interfaces and scientific data pipelines across Python, Rust, FastAPI and React.",
     },
   ],
 };
@@ -145,15 +190,15 @@ export const LENS_CONFIGS: Record<RecruiterLens, LensConfig> = {
     id: "all",
     label: "ALL",
     shortLabel: "All",
-    description: "Full Computational Monograph — Pharmaceutical foundation, 6 open-source repositories, QA & AI evaluation ledger.",
+    description: "Full Computational Monograph — Pharmaceutical foundation, 6 open-source repositories, QA exposure & AI evaluation.",
     resumeTitle: "Computational Biology & Pharmaceutical Sciences CV",
     resumeSubtitle: "Comprehensive overview across scientific software, B.Pharm coursework, QA training, and AI evaluation.",
     resumePdfPath: "/resume/arghya-ghosh-cv.pdf",
     resumeHighlights: [
       "Bachelor of Pharmacy (B.Pharm), Bharat Technology (MAKAUT), 2022–2026 — 8.19 CGPA (Provisional)",
-      "6 public scientific software repositories on GitHub (arghyalabs) spanning Python, Rust, RDKit, FastAPI & Next.js",
-      "Quality Assurance Trainee at Gluconate Healthcare Limited (150 Hrs, 40+ BMR & IPQC audits)",
-      "Qualified Search Quality Evaluator — RWS TrainAI / Project Callisto (3/3 exams passed)",
+      "6 public scientific software repositories on GitHub (arghyalabs) spanning Python, Rust, RDKit, Biopython & Next.js",
+      "Supervised Quality Assurance Trainee at Gluconate Healthcare Limited (~150 Hrs GMP/BMR/IPQC exposure)",
+      "Qualified Search Quality Evaluator — RWS TrainAI / Project Callisto (3/3 qualification exams passed)",
     ],
   },
   "comp-bio": {
@@ -161,28 +206,28 @@ export const LENS_CONFIGS: Record<RecruiterLens, LensConfig> = {
     label: "PYTHON & COMP-BIO",
     shortLabel: "Comp-Bio",
     description: "Highlights all 6 arghyalabs repositories, Python/Rust computational stack, and bioinformatics workflows.",
-    resumeTitle: "Life Sciences Research Expert Resume",
+    resumeTitle: "Life Sciences & Computational Biology Resume",
     resumeSubtitle: "Focused on Bioinformatics, Cheminformatics, Scientific Data Engineering & Computational Modelling.",
     resumePdfPath: "/resume/arghya-ghosh-cv.pdf",
     resumeHighlights: [
-      "SUTRIX: Automated chemical/toxicological dataset curation, RDKit/Mordred enrichment, RFE feature selection & CI/CD",
-      "Synteny & BindLab: ESMFold structure prediction, AutoDock Vina docking, Meeko/Open Babel ligand prep & DAG orchestration",
-      "Pharmix.Analyzer: Biomedical NLP, Neo4j knowledge graphs, FAISS semantic search & transcriptomic reversal",
-      "BioTool Pro & BioForge: DNA/primer toolkit (Biopython) and Rust DSL with RK4 ODE & Verlet kinetics simulation",
+      "SUTRIX: Chemical/toxicological dataset curation, RDKit/Mordred enrichment, RFE feature selection & CI/CD",
+      "BioTool Pro: Biopython + FastAPI DNA sequence analyzer (GC%, Tm, ORFs, translation, primers & restriction sites)",
+      "Pharmix.Analyzer: Biomedical NLP, Neo4j knowledge graphs, FAISS semantic retrieval & transcriptomic reversal",
+      "Synteny, BindLab & BioForge: ESMFold/Vina DAG pipelines, 3D ligand studio, and Rust RK4 kinetics DSL",
     ],
   },
   "clinical-pharma": {
     id: "clinical-pharma",
     label: "CLINICAL & PHARMA",
     shortLabel: "Clinical",
-    description: "Elevates B.Pharm (8.19 CGPA), WBPC pharmacist registration status, Gluconate Healthcare QA traineeship, and book chapter.",
+    description: "Elevates B.Pharm (8.19 CGPA), WBPC pharmacist registration status, Gluconate QA training, and book chapter.",
     resumeTitle: "Clinical / Health Domain Expert Resume",
-    resumeSubtitle: "Focused on Pharmaceutical Sciences, GMP Quality Assurance, Regulatory Documentation & Biomedical Writing.",
+    resumeSubtitle: "Focused on Pharmaceutical Sciences, GMP Quality Assurance Exposure, Documentation & Biomedical Writing.",
     resumePdfPath: "/resume/arghya-ghosh-clinical-pharma.pdf",
     resumeHighlights: [
       "B.Pharm (2022–2026), Bharat Technology (MAKAUT) — 8.19 CGPA; WBPC Pharmacist Registration submitted (expected Feb–Mar 2027)",
-      "Quality Assurance Trainee, Gluconate Healthcare Limited (Jan–Feb 2026, 150 Hrs) — 40+ BMR & IPQC audits, 100% SOP adherence, 25 flags closed",
-      "Co-Author, Biomedical Book Chapter (Apr 2026) — Sections 5 & 6 synthesized from 30+ primary sources (19 defects resolved)",
+      "Quality Assurance Trainee, Gluconate Healthcare Limited (Jan–Feb 2026, ~150 Hrs) — supervised exposure to BMR, IPQC & SOP compliance",
+      "Co-Author, Biomedical Book Chapter (Apr 2026) — Sections 5 & 6 synthesized from 30+ primary sources (19 review corrections resolved)",
       "IIT NPTEL Certifications: Genome Editing & Engineering (Elite + Silver, noc25-bt52) and Computer Aided Drug Design (noc25-bt62)",
     ],
   },
@@ -196,8 +241,8 @@ export const LENS_CONFIGS: Record<RecruiterLens, LensConfig> = {
     resumePdfPath: "/resume/arghya-ghosh-ai-evaluation.pdf",
     resumeHighlights: [
       "Qualified Search Quality Evaluator — RWS TrainAI / Project Callisto (Dec 2026), passing 3/3 qualification exams + live language test",
-      "Co-Author, Biomedical Book Chapter (Apr 2026) — rigorous citation verification across 30+ primary sources, 19 peer-review defects resolved",
-      "QA Audit Rigor — 40+ Batch Manufacturing Records & IPQC inspections with 25 compliance flags systematically closed",
+      "Co-Author, Biomedical Book Chapter (Apr 2026) — rigorous citation verification across 30+ primary sources, 19 defects resolved",
+      "Supervised QA Documentation Exposure — BMR & IPQC record review under GMP SOP frameworks",
       "Built Pharmix.Analyzer & SUTRIX with explicit provenance tracking, QSAR readiness diagnostics, and transparent fallback labeling",
     ],
   },
@@ -207,10 +252,9 @@ export const PROJECT_FILTERS: ProjectFilterCategory[] = [
   "All Projects",
   "Bioinformatics",
   "Computational Biology",
-  "Drug Discovery",
   "Cheminformatics",
-  "Biomedical AI",
-  "Scientific Computing",
+  "Pharmaceutical R&D",
+  "Scientific Software",
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -224,31 +268,32 @@ export const PROJECTS: ProjectItem[] = [
     fullName: "BioTool Pro – Bioinformatics Toolkit",
     repoUrl: "https://github.com/arghyalabs/BioTool_Pro_Project",
     primaryCategory: "Bioinformatics",
-    filterCategories: ["Bioinformatics", "Computational Biology"],
+    filterCategories: ["Bioinformatics", "Computational Biology", "Scientific Software"],
     reproStatus: "IN DEVELOPMENT",
-    featured: false,
+    operationalStatus: "Partially Operational",
+    featured: true,
     lenses: ["comp-bio"],
     shortDescription:
-      "Web-based bioinformatics toolkit for DNA sequence analysis, GC/Tm calculation, ORF detection, protein translation, primer design and restriction mapping.",
+      "Full-stack bioinformatics toolkit addressing fragmented nucleotide utilities by combining Biopython sequence analysis, ORF translation, primer design, restriction mapping and structured reporting.",
     overview:
-      "Developed a full-stack web bioinformatics toolkit enabling molecular biologists and students to inspect nucleotide sequences, compute physicochemical parameters, design PCR primers, identify ORFs, and export structured reports.",
+      "Developed a web-based bioinformatics toolkit enabling students and researchers to validate DNA sequences, compute GC% and melting temperature, extract ORFs, translate proteins, design PCR primers, and export structured Excel/PDF reports.",
     motivation:
-      "Routine sequence checks—GC%, melting temperature, reverse complements, restriction sites, and batch FASTA summaries—often require switching across fragmented legacy web utilities. BioTool Pro consolidates these utilities behind a unified FastAPI + Next.js interface.",
+      "Routine molecular biology checks—GC%, Tm, reverse complements, restriction sites, and batch FASTA parsing—are often scattered across legacy single-purpose tools. BioTool Pro consolidates these sequence workflows into one cohesive FastAPI + Next.js workspace.",
     objectives: [
-      "Provide deterministic sequence validation and core nucleotide metrics (GC%, Tm, reverse complement, motif search).",
-      "Automate six-frame / reading-frame ORF identification and DNA-to-protein translation via Biopython.",
-      "Support PCR primer evaluation, restriction enzyme site mapping, and structured Excel/PDF reporting.",
+      "Provide deterministic sequence validation and nucleotide metrics (length, GC%, Tm, reverse complement, motif search).",
+      "Implement ORF identification and DNA-to-protein translation using Biopython.",
+      "Support PCR primer parameter checks, restriction enzyme site mapping, and Excel/PDF export.",
     ],
     features: [
-      "DNA sequence input validation, length, GC-content, and melting-temperature calculation",
-      "Reverse complement generation and exact motif position detection",
+      "DNA sequence validation, length, GC-content, and melting-temperature calculation",
+      "Reverse complement generation and motif position detection",
       "Open Reading Frame (ORF) identification and DNA-to-protein translation",
       "PCR primer design utilities and restriction enzyme site detection",
-      "Batch FASTA sequence processing with Excel (SheetJS) and PDF (jsPDF) export",
+      "Batch FASTA processing with Excel (SheetJS) and PDF (jsPDF) report generation",
     ],
     engineeringDecisions: [
-      "Separated compute-heavy sequence routines in Python/FastAPI with Biopython from the responsive Next.js/TypeScript client.",
-      "Added client-side SheetJS and jsPDF generators so researchers can archive tabular and report outputs directly.",
+      "Separated Biopython sequence computation in FastAPI from the responsive Next.js/TypeScript client.",
+      "Added client-side SheetJS and jsPDF export utilities so tabular and summary outputs can be saved directly.",
     ],
     architectureSteps: [
       { label: "FASTA / DNA Input", sublabel: "Validation & Sanitization" },
@@ -270,16 +315,25 @@ export const PROJECTS: ProjectItem[] = [
       "TypeScript",
       "JavaScript",
       "Biopython",
-      "DNA Sequence Analysis",
       "FASTA Processing",
+      "Sequence Alignment",
+      "Protein Sequence Analysis",
       "Next.js",
       "React",
       "FastAPI",
-      "Tailwind CSS",
       "REST APIs",
     ],
     statusAndLimitations:
-      "Implemented as an independent local/self-hosted full-stack toolkit. Intended for exploratory sequence analysis and educational/research workflows rather than clinical diagnostics.",
+      "Partially operational local/self-hosted web application. Intended for exploratory sequence analysis and educational/research workflows rather than clinical diagnostics.",
+    contribution: {
+      problem: "Routine DNA analysis tasks (GC%, Tm, ORF calling, primer checks, restriction mapping) are split across disconnected legacy web tools.",
+      myContribution: "Designed the full-stack Next.js frontend and FastAPI/Biopython endpoints, connecting sequence validation, multi-module navigation, and Excel/PDF exports.",
+      scientificMethodology: "Nucleotide composition statistics, thermodynamic Tm estimation, six-frame reading analysis, codon translation, and restriction motif matching.",
+      technicalImplementation: "Python, FastAPI, Biopython, Next.js, React, TypeScript, Tailwind CSS, SheetJS, jsPDF.",
+      evidence: "3 UI screenshots in gallery (Dashboard, DNA Analyzer Results with 21 bp / 47.62% GC / 31.8°C output, and Sidebar) plus public GitHub repository.",
+      limitations: "Designed for local execution without an attached hosted backend demo; intended for exploratory sequence analysis rather than clinical pipelines.",
+      futureImprovements: "Add hosted demo deployment, automated unit test suite in CI, and multi-sequence alignment visualization.",
+    },
     screenshots: [
       {
         src: "/images/projects/biotool-dashboard.png",
@@ -307,31 +361,32 @@ export const PROJECTS: ProjectItem[] = [
     name: "Pharmix.Analyzer",
     fullName: "Pharmix.Analyzer – Biomedical Discovery Platform",
     repoUrl: "https://github.com/arghyalabs/pharmix.analyzer",
-    primaryCategory: "Biomedical AI",
-    filterCategories: ["Biomedical AI", "Drug Discovery", "Bioinformatics"],
+    primaryCategory: "Pharmaceutical R&D",
+    filterCategories: ["Pharmaceutical R&D", "Bioinformatics", "Scientific Software"],
     reproStatus: "IN DEVELOPMENT",
+    operationalStatus: "Prototype",
     featured: true,
     lenses: ["comp-bio", "ai-eval", "clinical-pharma"],
     shortDescription:
-      "Biomedical discovery platform integrating literature mining, biomedical NLP, Neo4j knowledge graphs, FAISS semantic search and transcriptomic signature reversal.",
+      "Biomedical discovery prototype addressing fragmented drug-repurposing signals by uniting literature mining, Neo4j knowledge graphs, FAISS semantic search and transcriptomic reversal.",
     overview:
-      "Developed an exploratory biomedical research workspace uniting literature ingestion (PubMed, bioRxiv, ClinicalTrials.gov), entity/relation extraction, Neo4j graph exploration, vector similarity search, and transcriptomic signature reversal.",
+      "Developed an exploratory biomedical research workspace uniting literature metadata extraction (PubMed, bioRxiv, ClinicalTrials.gov), entity/relation extraction, Neo4j knowledge graph exploration, FAISS semantic retrieval, and transcriptomic signature reversal.",
     motivation:
-      "Drug repurposing hypotheses span disconnected modalities—unstructured biomedical abstracts, structured trial registries, pathway graphs, and differential gene-expression signatures. Pharmix.Analyzer models how those signals can be queried together.",
+      "Drug repurposing hypotheses span disconnected modalities—unstructured biomedical abstracts, clinical trial registries, pathway graphs, and gene-expression perturbation signatures. Pharmix.Analyzer prototypes how those signals can be queried together.",
     objectives: [
       "Index scientific literature and clinical trial metadata for semantic retrieval with FAISS.",
-      "Represent drug–protein–pathway–disease relationships inside a queryable Neo4j knowledge graph.",
-      "Prototype transcriptomic signature reversal workflows comparing disease and compound perturbation profiles.",
+      "Model drug–protein–pathway–disease relationships inside a queryable Neo4j knowledge graph.",
+      "Prototype transcriptomic signature reversal comparing disease and compound perturbation profiles.",
     ],
     features: [
       "Biomedical literature metadata extraction across PubMed, bioRxiv, and ClinicalTrials.gov adapters",
       "Named-entity recognition and drug–protein–disease relationship extraction",
       "Neo4j knowledge graph construction with shortest-path and neighborhood exploration",
-      "FAISS vector-based semantic search and transcriptomic signature reversal workspace",
+      "FAISS vector semantic search and transcriptomic signature reversal workspace",
     ],
     engineeringDecisions: [
       "Paired Neo4j graph traversal with FAISS vector search so relational pathway queries and semantic text retrieval complement one another.",
-      "Explicitly surfaced sandbox/cached indicators in the UI to distinguish pre-seeded demonstration datasets from live API fetches.",
+      "Explicitly surfaced sandbox/cached badges in the UI to distinguish pre-seeded demonstration records from live API fetches.",
     ],
     architectureSteps: [
       { label: "PubMed / bioRxiv / GEO", sublabel: "Literature & Trial Adapters" },
@@ -351,25 +406,24 @@ export const PROJECTS: ProjectItem[] = [
     skillTags: [
       "Python",
       "TypeScript",
-      "Biomedical NLP",
-      "Literature Mining",
-      "Named-Entity Recognition",
-      "Knowledge Graphs",
-      "Semantic Search",
-      "Vector Search",
-      "FAISS",
-      "Neo4j",
-      "Transcriptomics",
-      "Gene Expression Analysis",
-      "Transcriptomic Signature Analysis",
-      "Drug Repurposing",
+      "NumPy",
       "React",
       "FastAPI",
-      "NumPy",
+      "Neo4j",
+      "FAISS",
       "REST APIs",
     ],
     statusAndLimitations:
       "Prototype research platform: certain transcriptomic signatures and drug-repurposing evaluations use pre-seeded demonstration records for reproducible exploration. Not a clinically validated decision-support system.",
+    contribution: {
+      problem: "Drug-repurposing hypotheses are fragmented across biomedical abstracts, pathway graphs, trial registries, and gene-expression signatures.",
+      myContribution: "Built the React/TypeScript discovery modules and FastAPI backend adapters integrating Neo4j graph queries, FAISS vector search, and transcriptomic signature workflows.",
+      scientificMethodology: "Biomedical NER, multi-hop drug–target–disease knowledge graphs, dense vector similarity, and GEO/LINCS expression reversal.",
+      technicalImplementation: "Python, FastAPI, React, TypeScript, Neo4j, FAISS, NumPy, HTTPX, Pydantic.",
+      evidence: "5 UI screenshots in gallery (Repurpose Explorer, Transcriptomic Lab, Hypothesis Engine, Semantic Vector Search, Drug Analyzer) + repository.",
+      limitations: "Pre-seeded demonstration records are used for offline sandbox evaluations; not clinically validated or intended for clinical decision support.",
+      futureImprovements: "Add automated benchmark evaluation against curated DrugBank/RepoDB ground-truth datasets and live Neo4j container orchestration.",
+    },
     screenshots: [
       {
         src: "/images/projects/pharmix-repurpose.png",
@@ -408,27 +462,28 @@ export const PROJECTS: ProjectItem[] = [
     fullName: "SUTRIX – Scientific Data Orchestrator",
     repoUrl: "https://github.com/arghyalabs/SUTRIX",
     primaryCategory: "Cheminformatics",
-    filterCategories: ["Cheminformatics", "Scientific Computing", "Drug Discovery"],
+    filterCategories: ["Cheminformatics", "Pharmaceutical R&D", "Scientific Software"],
     reproStatus: "CI/CD VERIFIED",
+    operationalStatus: "Partially Operational",
     featured: true,
     lenses: ["comp-bio", "ai-eval"],
     shortDescription:
-      "Scientific data-engineering platform for chemical and toxicological datasets featuring SMILES normalization, RDKit/Mordred enrichment, feature selection and QSAR readiness.",
+      "Scientific data-engineering platform addressing messy toxicological datasets through SMILES sanitization, RDKit/Mordred descriptor enrichment, statistical feature selection and QSAR readiness.",
     overview:
       "Developed a scientific data-processing platform tailored for chemical and toxicological datasets—automating schema mapping, SMILES parsing, molecular descriptor calculation, statistical quality checks, feature selection, and QSAR-readiness reporting.",
     motivation:
-      "Toxicology and QSAR datasets frequently suffer from inconsistent column schemas, duplicate structures, missing measurements, and uncurated descriptors. SUTRIX standardizes pre-modelling data curation before any ML pipeline runs.",
+      "Toxicology and QSAR datasets frequently suffer from inconsistent column schemas, mixed concentration units, duplicate structures, and uncurated descriptors. SUTRIX standardizes pre-modelling curation before predictive modelling runs.",
     objectives: [
-      "Ingest heterogeneous CSV/Excel chemical datasets and harmonize columns deterministically.",
+      "Ingest heterogeneous CSV/Excel chemical datasets and harmonize schemas deterministically.",
       "Enrich molecular entries with RDKit and Mordred physicochemical descriptors.",
       "Apply transparent statistical filtering and report dataset QSAR readiness.",
     ],
     features: [
       "CSV/Excel ingestion, scientific column mapping, and dataset harmonization",
-      "SMILES structure validation and RDKit + Mordred molecular descriptor enrichment",
+      "SMILES validation and RDKit + Mordred molecular descriptor enrichment",
       "Hierarchical dataset segregation and missing-data quality diagnostics",
       "Feature selection via Variance filtering, Pearson correlation, Mutual Information, and RFE",
-      "Rule-based QSAR-readiness assessment and real-time WebSocket progress streaming",
+      "Rule-based QSAR-readiness diagnostics and WebSocket job progress streaming",
     ],
     engineeringDecisions: [
       "Backed analytical storage with DuckDB and Parquet for fast columnar transformations alongside SQLAlchemy metadata.",
@@ -460,40 +515,38 @@ export const PROJECTS: ProjectItem[] = [
       "Scikit-learn",
       "DuckDB",
       "Parquet",
-      "SQLAlchemy",
-      "WebSockets",
       "Docker",
       "GitHub Actions",
     ],
     skillTags: [
       "Python",
-      "FastAPI",
-      "React",
-      "Vite",
       "Pandas",
       "NumPy",
+      "SciPy",
+      "Scikit-learn",
       "RDKit",
       "Mordred",
       "SMILES",
       "Molecular Descriptors",
       "QSAR Data Preparation",
-      "Scikit-learn",
+      "FastAPI",
+      "React",
       "DuckDB",
-      "Parquet",
-      "SQLAlchemy",
-      "Feature Engineering",
-      "Feature Selection",
-      "Statistical Analysis",
-      "Data Cleaning",
-      "Data Normalization",
-      "Dataset Harmonization",
-      "WebSockets",
       "Docker",
       "GitHub Actions",
-      "SciPy",
+      "REST APIs",
     ],
     statusAndLimitations:
-      "Includes GitHub Actions CI/CD pipelines for backend tests and frontend builds. Note: the model recommendation layer is strictly rule-based for QSAR readiness—it does not claim to train or validate production predictive toxicology models.",
+      "Partially operational platform with GitHub Actions CI/CD workflows verifying backend tests and frontend builds. Model recommendation logic is strictly rule-based for QSAR readiness—it does not claim to train or validate production predictive toxicology models.",
+    contribution: {
+      problem: "Chemical and ecotoxicological datasets often arrive with uncurated SMILES, mixed units, missingness, and collinearity that break QSAR pipelines.",
+      myContribution: "Architected the end-to-end FastAPI/DuckDB backend and React workbench, implementing SMILES validation, RDKit/Mordred enrichment, feature-selection modules, and CI/CD workflows.",
+      scientificMethodology: "Cheminformatics descriptor generation, variance/Pearson correlation pruning, Mutual Information, Recursive Feature Elimination (RFE), and rule-based QSAR diagnostics.",
+      technicalImplementation: "Python, FastAPI, React, Vite, Pandas, NumPy, SciPy, Scikit-learn, RDKit, Mordred, DuckDB, Parquet, Docker, GitHub Actions.",
+      evidence: "5 verified UI screenshots (Dashboard, QSAR Pipeline, Ecotoxicity Table Grid, Clinical Survival Workbench, Scatter Matrix) + GitHub Actions CI workflows.",
+      limitations: "QSAR readiness recommendations are rule-based diagnostics; the platform does not claim validated production predictive toxicology models.",
+      futureImprovements: "Add OECD QSAR Toolbox export alignment and automated applicability-domain (Williams plot) validation benchmarks.",
+    },
     screenshots: [
       {
         src: "/images/projects/sutrix-dashboard.png",
@@ -533,12 +586,13 @@ export const PROJECTS: ProjectItem[] = [
     fullName: "Synteny – Computational Biology Workflow Platform",
     repoUrl: "https://github.com/arghyalabs/Synteny",
     primaryCategory: "Computational Biology",
-    filterCategories: ["Computational Biology", "Bioinformatics", "Drug Discovery"],
+    filterCategories: ["Computational Biology", "Bioinformatics", "Scientific Software"],
     reproStatus: "IN DEVELOPMENT",
-    featured: true,
+    operationalStatus: "Prototype",
+    featured: false,
     lenses: ["comp-bio"],
     shortDescription:
-      "Visual DAG bioinformatics workflow platform integrating ESMFold protein structure prediction, AutoDock Vina docking, BLAST, MSA and provenance tracking.",
+      "Visual DAG workflow prototype addressing fragmented structural pipelines by connecting FASTA validation, ESMFold inference, AutoDock Vina preparation, BLAST/MSA and job provenance.",
     overview:
       "Developed a visual directed acyclic graph (DAG) computational biology platform connecting sequence input, ESMFold structure prediction, pLDDT confidence inspection, binding-pocket detection, and AutoDock Vina docking under tracked pipeline provenance.",
     motivation:
@@ -596,26 +650,25 @@ export const PROJECTS: ProjectItem[] = [
       "FASTA Processing",
       "Sequence Alignment",
       "BLAST",
-      "Multiple Sequence Alignment",
-      "ESMFold",
       "Protein Structure Analysis",
-      "PDB Processing",
       "RDKit",
       "Molecular Docking",
-      "AutoDock Vina",
-      "Meeko",
-      "Ligand Preparation",
-      "Protein-Ligand Docking",
       "React",
-      "Vite",
       "FastAPI",
       "PostgreSQL",
-      "Redis",
-      "Celery",
       "Docker",
     ],
     statusAndLimitations:
-      "The ESMFold connector executes live API calls. Actual AutoDock Vina docking requires the Vina binary to be installed in the host environment; otherwise, a deterministic simulation fallback runs and is clearly distinguished from real physical docking.",
+      "Prototype workflow platform: the ESMFold connector executes live API calls, while real AutoDock Vina docking requires the Vina binary installed in the host environment—otherwise a deterministic simulation fallback runs and is clearly distinguished from physical docking.",
+    contribution: {
+      problem: "Structural bioinformatics requires chaining FASTA, PDB, and PDBQT steps manually with limited execution provenance.",
+      myContribution: "Built the React Flow DAG canvas, NetworkX validation layer, ESMFold API connector, and Celery/Redis/PostgreSQL provenance pipeline.",
+      scientificMethodology: "Protein folding confidence extraction (pLDDT), sequence homology alignment, binding-pocket estimation, and receptor–ligand docking orchestration.",
+      technicalImplementation: "Python, FastAPI, React, TypeScript, React Flow, NetworkX, ESMFold API, RDKit, Meeko, AutoDock Vina, PostgreSQL, Redis, Celery, Docker.",
+      evidence: "3 UI screenshots in gallery (Visual DAG Canvas, Completed Pipeline with 3D View/Contact Map/Console Logs, and Landing Overview) + GitHub repository.",
+      limitations: "Physical AutoDock Vina execution requires host binary installation; deterministic fallback runs in sandboxed environments without Vina.",
+      futureImprovements: "Bundle containerized Vina/fpocket workers and add full CIF/PDB batch benchmarking.",
+    },
     screenshots: [
       {
         src: "/images/projects/synteny-dag.png",
@@ -644,17 +697,18 @@ export const PROJECTS: ProjectItem[] = [
     name: "BindLab",
     fullName: "BindLab – Molecular Interaction Studio",
     repoUrl: "https://github.com/arghyalabs/BindLab",
-    primaryCategory: "Drug Discovery",
-    filterCategories: ["Drug Discovery", "Cheminformatics", "Computational Biology"],
+    primaryCategory: "Cheminformatics",
+    filterCategories: ["Cheminformatics", "Pharmaceutical R&D", "Scientific Software"],
     reproStatus: "IN DEVELOPMENT",
+    operationalStatus: "Partially Operational",
     featured: false,
     lenses: ["comp-bio", "clinical-pharma"],
     shortDescription:
-      "Interactive molecular design and docking studio combining RDKit WASM descriptor evaluation, Lipinski Rule of Five checks, Mol* 3D visualization and Vina docking.",
+      "Interactive molecular design workspace addressing rapid ligand evaluation by combining RDKit WASM descriptors, Lipinski Rule of Five checks, Mol* 3D viewing and Vina docking workflows.",
     overview:
       "Developed an interactive molecular design and receptor–ligand workspace featuring client-side SMILES editing, RDKit molecular descriptor computation, Lipinski drug-likeness checks, 3D pose visualization, and AutoDock Vina docking workflows.",
     motivation:
-      "Medicinal chemistry exploration benefits from rapid iteration: modifying a ligand functional group, immediately recalculating Lipinski properties, and inspecting docked poses inside a unified browser studio.",
+      "Medicinal chemistry exploration benefits from immediate feedback: editing a ligand functional group, recalculating Lipinski parameters, and inspecting receptor–ligand geometry inside one unified browser studio.",
     objectives: [
       "Run instant 2D/SMILES property validation and Lipinski Rule of Five evaluation via RDKit and RDKit WASM.",
       "Prepare receptors and ligands using Open Babel and Meeko for AutoDock Vina docking.",
@@ -705,20 +759,23 @@ export const PROJECTS: ProjectItem[] = [
       "SMILES",
       "Molecular Descriptors",
       "Lipinski's Rule of Five",
-      "Molecular Property Analysis",
       "Molecular Docking",
-      "AutoDock Vina",
-      "Meeko",
-      "Open Babel",
-      "Protein-Ligand Docking",
-      "Ligand Preparation",
-      "PDB Processing",
+      "Molecular Modelling",
+      "Protein Structure Analysis",
       "React",
       "FastAPI",
-      "Scientific Data Visualization",
     ],
     statusAndLimitations:
-      "RDKit descriptor computation and AutoDock Vina integration are implemented. Several interaction-analysis and molecular simulation panels currently rely on mock modules—no validated molecular dynamics or automated non-covalent interaction detection is claimed.",
+      "Partially operational studio: RDKit descriptor computation and AutoDock Vina integration are implemented. Several interaction-analysis and molecular simulation panels currently use mock modules—no validated molecular dynamics or automated non-covalent interaction detection is claimed.",
+    contribution: {
+      problem: "Medicinal chemistry exploration requires toggling between 2D SMILES editors, descriptor calculators, and 3D PDB viewers.",
+      myContribution: "Integrated RDKit WASM + Python RDKit descriptor evaluation, Mol* 3D rendering, Zustand edit-timeline state, and Vina preparation endpoints.",
+      scientificMethodology: "SMILES validation, Lipinski Rule of Five physicochemical scoring (MW, LogP, TPSA, HBD/HBA), PDBQT ligand preparation, and 3D conformer inspection.",
+      technicalImplementation: "Python, FastAPI, React, TypeScript, RDKit, RDKit WASM, AutoDock Vina, Meeko, Open Babel, Mol*, Three.js, Zustand.",
+      evidence: "4 UI screenshots in gallery (3D Workspace, HIV-1 Protease 1HSG Mol* Controls, SMILES Ligand Designer, Ibuprofen Atom Map) + GitHub repository.",
+      limitations: "Interaction-detection and molecular dynamics simulation tabs currently use mock modules rather than validated physical MD trajectories.",
+      futureImprovements: "Replace mock interaction panels with PLIP/ProLIF non-covalent interaction profiling and real Vina pose scoring benchmarks.",
+    },
     screenshots: [
       {
         src: "/images/projects/bindlab-3d.png",
@@ -752,17 +809,18 @@ export const PROJECTS: ProjectItem[] = [
     name: "BioForge",
     fullName: "BioForge – Biological Simulation Framework",
     repoUrl: "https://github.com/arghyalabs/BioForge",
-    primaryCategory: "Scientific Computing",
-    filterCategories: ["Scientific Computing", "Computational Biology"],
+    primaryCategory: "Scientific Software",
+    filterCategories: ["Scientific Software", "Computational Biology"],
     reproStatus: "ACTIVE R&D",
+    operationalStatus: "Research Architecture",
     featured: false,
     lenses: ["comp-bio"],
     shortDescription:
-      "Actively developing Rust-based biology-specific programming language and simulation engine with custom AST/HIR compiler, unit validation, RK4 ODEs and Velocity Verlet.",
+      "Actively developing Rust biology-specific DSL and simulation engine addressing dimensional safety in mechanistic modelling via AST/HIR parsing, unit validation, RK4 ODEs and Velocity Verlet.",
     overview:
       "Developing a domain-specific programming language and numerical simulation runtime in Rust for modeling gene expression kinetics, biochemical reaction networks, and foundational molecular mechanics.",
     motivation:
-      "General-purpose scripts often lack compile-time dimensional/unit safety for biological concentrations and rate constants. BioForge explores how a dedicated biological DSL and typed compiler pipeline can make mechanistic simulations safer and faster.",
+      "General-purpose simulation scripts often lack compile-time dimensional and unit safety for biological concentrations and reaction rates. BioForge explores a dedicated biological DSL and typed compiler pipeline.",
     objectives: [
       "Design a custom lexer, recursive-descent parser, AST, and High-Level IR (HIR) with semantic unit checking.",
       "Implement deterministic numerical solvers including fourth-order Runge–Kutta (RK4) for ODE kinetics.",
@@ -773,7 +831,7 @@ export const PROJECTS: ProjectItem[] = [
       "Unit-aware semantic validation for biological quantities and reaction rates",
       "Gene expression (transcription/translation) and reaction network ODE modelling via RK4",
       "Foundational molecular mechanics components with Velocity Verlet integration and thermostat",
-      "CLI compiler interface outputting CSV/JSON trajectories and XYZ/OBJ geometry",
+      "CLI compiler interface (`bio parse | check | run`) outputting CSV/JSON trajectories and XYZ/OBJ geometry",
     ],
     engineeringDecisions: [
       "Selected Rust with Logos and Ariadne to deliver zero-overhead numerical integration alongside human-readable compiler diagnostics.",
@@ -796,14 +854,19 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ["Rust", "Cargo", "Logos", "Ariadne", "Clap", "Serde", "AST / HIR", "RK4 ODE Solver"],
     skillTags: [
       "Rust",
-      "Biological Modelling",
-      "Numerical Simulation",
-      "Gene Expression Analysis",
       "Git",
-      "GitHub",
     ],
     statusAndLimitations:
-      "Active R&D framework under ongoing development. Compiler stages and foundational numerical solvers are implemented iteratively; planned multiscale biological simulation modules are not yet complete or experimentally validated.",
+      "Research Architecture in active R&D: compiler stages (`parse`, `check`) and foundational numerical solvers (`run`) are implemented iteratively; planned multiscale biological simulation modules are not yet complete or experimentally validated.",
+    contribution: {
+      problem: "Biological kinetics scripts in general-purpose languages rarely enforce compile-time dimensional unit safety across concentrations, temperatures, and timesteps.",
+      myContribution: "Designed and implemented the multi-crate Rust compiler architecture (lexer, recursive-descent parser, AST, HIR diagnostics, CLI) and RK4/Verlet simulation prototypes.",
+      scientificMethodology: "Dimensional unit checking, deterministic RK4 ODE integration for reaction kinetics, and Velocity Verlet numerical integration.",
+      technicalImplementation: "Rust, Cargo workspace, Logos, Ariadne, Clap, Serde.",
+      evidence: "Verified `bio.exe check examples/enzyme_kinetics.bio` CLI output and `AlanineDynamics_measurements.csv` trajectory records + public repository.",
+      limitations: "Early-stage research architecture under active development; multiscale tissue/organ modules are roadmap goals and not experimentally validated.",
+      futureImprovements: "Complete benchmark validation suite against reference SBML kinetic models and expand trajectory visualization exporters.",
+    },
     screenshots: [],
     schematicType: "bioforge",
     cliTranscript: `$ bio.exe check examples/enzyme_kinetics.bio
@@ -832,6 +895,15 @@ export const LEDGER_ENTRIES: LedgerEntry[] = [
     metricStamp: "8.19 CGPA • 0 REVISIONS",
     lenses: ["clinical-pharma", "comp-bio"],
     evidenceNote: "Validated therapeutic pathways, lab assay charts & quantitative data against peer-reviewed medicine literature.",
+    verificationDetails: {
+      classification: "Undergraduate Academic Research (B.Pharm Curriculum)",
+      scope: [
+        "Authored final-year B.Pharm thesis and academic progress deliverables without required faculty revisions.",
+        "Cross-checked pharmacological mechanisms, assay charts, and quantitative tables against peer-reviewed literature.",
+        "Applied foundational pharmacology, medicinal chemistry, and biochemistry coursework.",
+      ],
+      verificationStatus: "Backed by MAKAUT B.Pharm academic record (8.19 CGPA, Final-Year Provisional Certificate, subject to final transcript verification).",
+    },
   },
   {
     id: "PUB-02",
@@ -842,26 +914,55 @@ export const LEDGER_ENTRIES: LedgerEntry[] = [
     metricStamp: "19 DEFECTS RESOLVED",
     lenses: ["clinical-pharma", "ai-eval"],
     evidenceNote: "Authored technical sections from primary literature and resolved 19 factual, citation & diagram defects.",
+    verificationDetails: {
+      classification: "Collaborative Academic Writing & Scientific Review",
+      scope: [
+        "Co-authored Sections 5 and 6 in a 4-member collaborative team, synthesizing 30+ peer-reviewed primary sources.",
+        "Identified and resolved 19 factual, citation, and conceptual diagram defects prior to submission.",
+        "Publisher details, final publication status, and ISBN/DOI identifiers can be attached once finalized.",
+      ],
+      verificationStatus: "Co-author contribution verified; final publisher/DOI record pending upload.",
+      attachmentSlot: "public/credentials/book-chapter-evidence.pdf",
+    },
   },
   {
     id: "QA-03",
-    role: "Quality Assurance Trainee",
+    role: "Quality Assurance Trainee (Supervised)",
     organization: "Gluconate Healthcare Limited, Kolkata",
-    period: "Jan – Feb 2026 • 150 Hrs",
-    output: "40+ BMR & IPQC Audits",
-    metricStamp: "100% SOP • 25 FLAGS CLOSED",
+    period: "Jan – Feb 2026 • ~150 Hrs",
+    output: "GMP, SOP, BMR & IPQC Documentation Exposure",
+    metricStamp: "SUPERVISED TRAINING • ~150 HRS",
     lenses: ["clinical-pharma", "ai-eval"],
-    evidenceNote: "Audited 40+ Batch Manufacturing & IPQC records; closed 25 numerical & documentation discrepancies on time.",
+    evidenceNote: "Supervised pharmaceutical QA training covering GMP workflows, SOP compliance, BMR documentation, and IPQC procedures.",
+    verificationDetails: {
+      classification: "Supervised Industrial Quality Assurance Training (Non-Employment)",
+      scope: [
+        "Completed approximately 150 hours of supervised QA training exposure at Gluconate Healthcare Limited, Kolkata.",
+        "Observed and assisted with GMP Quality Assurance procedures, SOP review, Batch Manufacturing Record (BMR) documentation, and In-Process Quality Control (IPQC) checks.",
+        "Supported identification and documentation of numerical and record discrepancies under supervisor oversight.",
+      ],
+      verificationStatus: "Training completion certificate record ready to attach (subject to certificate verification).",
+      attachmentSlot: "public/credentials/gluconate-qa-certificate.pdf",
+    },
   },
   {
     id: "EVAL-04",
-    role: "Search Quality Evaluator (Qualified)",
+    role: "Search Quality Evaluator (Qualified Contributor)",
     organization: "RWS TrainAI Community (Project Callisto), Remote",
     period: "Dec 2026",
-    output: "Rubric & Accuracy Evaluation",
+    output: "Qualification Passed • Rubric & Accuracy Auditing",
     metricStamp: "3/3 EXAMS PASSED",
     lenses: ["ai-eval"],
-    evidenceNote: "Passed 3/3 qualification exams + live language test; audited ambiguous AI/search outputs for accuracy & rubric adherence.",
+    evidenceNote: "Passed 3/3 qualification exams + live language test (qualified contributor, not full-time employment).",
+    verificationDetails: {
+      classification: "Freelance Qualification Assessment (Not Full-Time Employment)",
+      scope: [
+        "Passed 3/3 multi-phase Project Callisto qualification exams plus a live English language evaluation.",
+        "Demonstrated rubric interpretation, search relevance assessment, factual verification, and structured feedback writing.",
+        "Evaluated ambiguous search and AI-assisted outputs against strict guideline criteria.",
+      ],
+      verificationStatus: "RWS TrainAI / Project Callisto qualification achieved (Dec 2026).",
+    },
   },
 ];
 
@@ -875,6 +976,18 @@ export const CREDENTIALS: CredentialCard[] = [
       "8.19 CGPA (Final-Year Provisional Certificate, subject to final transcript verification). Coursework spans pharmacology, medicinal chemistry, pathophysiology, biochemistry and microbiology.",
     statusPill: "8.19 CGPA",
     lenses: ["clinical-pharma", "comp-bio", "ai-eval"],
+    verificationDetails: {
+      issuer: "Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal",
+      identifiers: ["Institution: Bharat Technology, Uluberia", "Period: 2022 – 2026", "CGPA: 8.19 / 10 (Provisional)"],
+      areasCovered: [
+        "Pharmacology & Pathophysiology",
+        "Pharmaceutical & Medicinal Chemistry",
+        "Biochemistry & Microbiology",
+        "Pharmaceutical Analysis & Quality Assurance",
+      ],
+      verificationNote: "Subject to final university transcript verification before final publication.",
+      certificatePath: null,
+    },
   },
   {
     index: "CRED-02",
@@ -882,9 +995,19 @@ export const CREDENTIALS: CredentialCard[] = [
     title: "WBPC Pharmacist Registration",
     institution: "West Bengal Pharmacy Council",
     detail:
-      "Application submitted for Registered Pharmacist licensure following completion of B.Pharm academic requirements and 150-hour GMP QA training.",
+      "Application submitted for Registered Pharmacist licensure following completion of B.Pharm academic requirements and industrial QA training.",
     statusPill: "EXPECTED FEB – MAR 2027",
     lenses: ["clinical-pharma"],
+    verificationDetails: {
+      issuer: "West Bengal Pharmacy Council (WBPC)",
+      identifiers: ["Status: Application Submitted", "Expected Issuance: Feb – Mar 2027"],
+      areasCovered: [
+        "Registered Pharmacist Regulatory Eligibility",
+        "Pharmaceutical Practice & Documentation Compliance",
+      ],
+      verificationNote: "Registration number will be added once the council issues the final certificate.",
+      certificatePath: null,
+    },
   },
   {
     index: "CRED-03",
@@ -895,162 +1018,148 @@ export const CREDENTIALS: CredentialCard[] = [
       "Genome Editing & Engineering — Elite + Silver (noc25-bt52, 12-Week) and Computer Aided Drug Design (noc25-bt62) — verified coursework bridging molecular biology and in silico design.",
     statusPill: "ELITE + SILVER / CERTIFIED",
     lenses: ["comp-bio", "clinical-pharma"],
+    verificationDetails: {
+      issuer: "NPTEL (National Programme on Technology Enhanced Learning — IITs)",
+      identifiers: [
+        "Genome Editing & Engineering — Elite + Silver (Course ID: noc25-bt52, 12-Week)",
+        "Computer Aided Drug Design — Certified (Course ID: noc25-bt62)",
+      ],
+      areasCovered: [
+        "CRISPR/Cas & Genome Engineering Principles",
+        "Structure-Based & Ligand-Based Drug Design",
+        "Pharmacophore & Molecular Docking Foundations",
+      ],
+      verificationNote: "Click-to-open certificate verification slot ready once PDF/PNG scans are added to public/credentials/.",
+      certificatePath: null,
+    },
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    code: "A",
-    title: "Programming Languages",
-    subtitle: "Core implementation languages across pipelines & compilers",
+    code: "01",
+    title: "Programming & Scientific Computing",
+    subtitle: "Core implementation languages and numerical libraries",
     items: [
-      {
-        name: "Python",
-        kind: "Language",
-        projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro"],
-        lenses: ["comp-bio", "ai-eval"],
-      },
-      {
-        name: "Rust",
-        kind: "Language",
-        projectSlugs: ["bioforge"],
-        lenses: ["comp-bio"],
-      },
-      {
-        name: "TypeScript",
-        kind: "Language",
-        projectSlugs: ["pharmix-analyzer", "synteny", "bindlab", "biotool-pro"],
-        lenses: ["comp-bio"],
-      },
-      {
-        name: "JavaScript",
-        kind: "Language",
-        projectSlugs: ["biotool-pro"],
-        lenses: ["comp-bio"],
-      },
+      { name: "Python", kind: "Language", proficiency: "Practical Experience", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro"], lenses: ["comp-bio", "ai-eval"] },
+      { name: "NumPy", kind: "Library", proficiency: "Project Experience", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny"], lenses: ["comp-bio"] },
+      { name: "Pandas", kind: "Library", proficiency: "Project Experience", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
+      { name: "SciPy", kind: "Library", proficiency: "Project Experience", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
+      { name: "TypeScript", kind: "Language", proficiency: "Project Experience", projectSlugs: ["pharmix-analyzer", "synteny", "bindlab", "biotool-pro"], lenses: ["comp-bio"] },
+      { name: "JavaScript", kind: "Language", proficiency: "Project Experience", projectSlugs: ["biotool-pro"], lenses: ["comp-bio"] },
+      { name: "Rust", kind: "Language", proficiency: "Familiarity / Currently Learning", projectSlugs: ["bioforge"], lenses: ["comp-bio"] },
     ],
   },
   {
-    code: "B",
+    code: "02",
     title: "Bioinformatics & Computational Biology",
-    subtitle: "Sequence analysis, structure prediction & simulation",
+    subtitle: "Sequence utilities, protein structure prediction and transcriptomics",
     items: [
-      { name: "DNA Sequence Analysis", kind: "Technique", projectSlugs: ["biotool-pro"], lenses: ["comp-bio"] },
-      { name: "FASTA Processing", kind: "Technique", projectSlugs: ["biotool-pro", "synteny"], lenses: ["comp-bio"] },
-      { name: "Sequence Alignment", kind: "Technique", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "BLAST", kind: "Tool", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "Multiple Sequence Alignment", kind: "Technique", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "Biopython", kind: "Library", projectSlugs: ["biotool-pro"], lenses: ["comp-bio"] },
-      { name: "ESMFold", kind: "Tool", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "AlphaFold Server", kind: "Tool", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "Neurosnap", kind: "Tool", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "Protein Structure Analysis", kind: "Domain", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "PDB Processing", kind: "Technique", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio"] },
-      { name: "Gene Expression Analysis", kind: "Technique", projectSlugs: ["pharmix-analyzer", "bioforge"], lenses: ["comp-bio"] },
-      { name: "Transcriptomics", kind: "Domain", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "Biological Modelling", kind: "Domain", projectSlugs: ["bioforge"], lenses: ["comp-bio"] },
-      { name: "Numerical Simulation", kind: "Technique", projectSlugs: ["bioforge"], lenses: ["comp-bio"] },
+      { name: "Biopython", kind: "Library", proficiency: "Project Experience", projectSlugs: ["biotool-pro"], lenses: ["comp-bio"] },
+      { name: "FASTA Processing", kind: "Technique", proficiency: "Project Experience", projectSlugs: ["biotool-pro", "synteny"], lenses: ["comp-bio"] },
+      { name: "BLAST", kind: "Tool", proficiency: "Project Experience", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
+      { name: "Sequence Alignment", kind: "Technique", proficiency: "Project Experience", projectSlugs: ["synteny", "biotool-pro"], lenses: ["comp-bio"] },
+      { name: "Protein Sequence Analysis", kind: "Technique", proficiency: "Project Experience", projectSlugs: ["biotool-pro", "synteny"], lenses: ["comp-bio"] },
+      { name: "Protein Structure Analysis", kind: "Domain", proficiency: "Project Experience", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
+      { name: "ESMFold", kind: "Tool", proficiency: "Project Experience", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
+      { name: "Transcriptomics", kind: "Domain", proficiency: "Familiarity / Currently Learning", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio", "clinical-pharma"] },
     ],
   },
   {
-    code: "C",
+    code: "03",
     title: "Cheminformatics & Drug Discovery",
-    subtitle: "Molecular descriptors, docking & QSAR preparation",
+    subtitle: "Molecular descriptors, QSAR preparation and docking workflows",
     items: [
-      { name: "RDKit", kind: "Library", projectSlugs: ["sutrix", "synteny", "bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "Mordred", kind: "Library", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "SMILES", kind: "Technique", projectSlugs: ["sutrix", "bindlab"], lenses: ["comp-bio"] },
-      { name: "Molecular Descriptors", kind: "Technique", projectSlugs: ["sutrix", "bindlab"], lenses: ["comp-bio"] },
-      { name: "Lipinski's Rule of Five", kind: "Technique", projectSlugs: ["bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "Molecular Property Analysis", kind: "Technique", projectSlugs: ["bindlab", "sutrix"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "Molecular Docking", kind: "Technique", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "AutoDock Vina", kind: "Tool", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio"] },
-      { name: "Meeko", kind: "Tool", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio"] },
-      { name: "Open Babel", kind: "Tool", projectSlugs: ["bindlab"], lenses: ["comp-bio"] },
-      { name: "Protein-Ligand Docking", kind: "Domain", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "QSAR Data Preparation", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "Ligand Preparation", kind: "Technique", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio"] },
+      { name: "RDKit", kind: "Library", proficiency: "Project Experience", projectSlugs: ["sutrix", "synteny", "bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
+      { name: "Mordred", kind: "Library", proficiency: "Project Experience", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
+      { name: "SMILES", kind: "Technique", proficiency: "Project Experience", projectSlugs: ["sutrix", "bindlab"], lenses: ["comp-bio"] },
+      { name: "Molecular Descriptors", kind: "Technique", proficiency: "Project Experience", projectSlugs: ["sutrix", "bindlab"], lenses: ["comp-bio"] },
+      { name: "QSAR Data Preparation", kind: "Technique", proficiency: "Project Experience", projectSlugs: ["sutrix"], lenses: ["comp-bio", "clinical-pharma"] },
+      { name: "Lipinski's Rule of Five", kind: "Technique", proficiency: "Practical Experience", projectSlugs: ["bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
+      { name: "Molecular Docking", kind: "Technique", proficiency: "Project Experience", projectSlugs: ["synteny", "bindlab"], lenses: ["comp-bio", "clinical-pharma"] },
+      { name: "Molecular Modelling", kind: "Domain", proficiency: "Familiarity / Currently Learning", projectSlugs: ["bindlab", "bioforge"], lenses: ["comp-bio", "clinical-pharma"] },
     ],
   },
   {
-    code: "D",
-    title: "Biomedical AI & Data Science",
-    subtitle: "NLP, knowledge graphs, retrieval & statistical selection",
+    code: "04",
+    title: "Software Engineering & Data Infrastructure",
+    subtitle: "Web APIs, knowledge graphs, containers and version control",
     items: [
-      { name: "Biomedical NLP", kind: "Domain", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio", "ai-eval"] },
-      { name: "Literature Mining", kind: "Technique", projectSlugs: ["pharmix-analyzer"], lenses: ["ai-eval", "clinical-pharma"] },
-      { name: "Named-Entity Recognition", kind: "Technique", projectSlugs: ["pharmix-analyzer"], lenses: ["ai-eval", "comp-bio"] },
-      { name: "Knowledge Graphs", kind: "Technique", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio", "ai-eval"] },
-      { name: "Semantic Search", kind: "Technique", projectSlugs: ["pharmix-analyzer"], lenses: ["ai-eval", "comp-bio"] },
-      { name: "Vector Search", kind: "Technique", projectSlugs: ["pharmix-analyzer"], lenses: ["ai-eval"] },
-      { name: "FAISS", kind: "Library", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio", "ai-eval"] },
-      { name: "Neo4j", kind: "Tool", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio"] },
-      { name: "Transcriptomic Signature Analysis", kind: "Technique", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio"] },
-      { name: "Drug Repurposing", kind: "Domain", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio", "clinical-pharma"] },
-      { name: "Feature Engineering", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio", "ai-eval"] },
-      { name: "Feature Selection", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "Statistical Analysis", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio", "ai-eval"] },
-    ],
-  },
-  {
-    code: "E",
-    title: "Web Development & Frameworks",
-    subtitle: "Research interfaces, APIs & real-time telemetry",
-    items: [
-      { name: "React", kind: "Framework", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro"], lenses: ["comp-bio"] },
-      { name: "Next.js", kind: "Framework", projectSlugs: ["biotool-pro"], lenses: ["comp-bio"] },
-      { name: "FastAPI", kind: "Framework", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro"], lenses: ["comp-bio"] },
-      { name: "REST APIs", kind: "Technique", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro"], lenses: ["comp-bio"] },
-      { name: "WebSockets", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "Tailwind CSS", kind: "Framework", projectSlugs: ["biotool-pro"], lenses: ["comp-bio"] },
-      { name: "Vite", kind: "Tool", projectSlugs: ["sutrix", "synteny"], lenses: ["comp-bio"] },
-    ],
-  },
-  {
-    code: "F",
-    title: "Scientific Data Processing",
-    subtitle: "Data curation, columnar analytics & visualization",
-    items: [
-      { name: "Pandas", kind: "Library", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "NumPy", kind: "Library", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny"], lenses: ["comp-bio"] },
-      { name: "SciPy", kind: "Library", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "Scikit-learn", kind: "Library", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "DuckDB", kind: "Tool", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "Parquet", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "SQLAlchemy", kind: "Library", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "Data Cleaning", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio", "ai-eval"] },
-      { name: "Data Normalization", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "Dataset Harmonization", kind: "Technique", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
-      { name: "Scientific Data Visualization", kind: "Technique", projectSlugs: ["bindlab", "pharmix-analyzer", "biotool-pro"], lenses: ["comp-bio"] },
-    ],
-  },
-  {
-    code: "G",
-    title: "Databases & Infrastructure",
-    subtitle: "Persistence, queues, containers & version control",
-    items: [
-      { name: "PostgreSQL", kind: "Tool", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "Redis", kind: "Tool", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "Docker", kind: "Tool", projectSlugs: ["sutrix", "synteny"], lenses: ["comp-bio"] },
-      { name: "Celery", kind: "Library", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
-      { name: "Git", kind: "Tool", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro", "bioforge"], lenses: ["comp-bio"] },
-      { name: "GitHub", kind: "Tool", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro", "bioforge"], lenses: ["comp-bio"] },
-      { name: "GitHub Actions", kind: "Tool", projectSlugs: ["sutrix"], lenses: ["comp-bio", "ai-eval"] },
+      { name: "FastAPI", kind: "Framework", proficiency: "Project Experience", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro"], lenses: ["comp-bio"] },
+      { name: "React", kind: "Framework", proficiency: "Project Experience", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro"], lenses: ["comp-bio"] },
+      { name: "Next.js", kind: "Framework", proficiency: "Project Experience", projectSlugs: ["biotool-pro"], lenses: ["comp-bio"] },
+      { name: "REST APIs", kind: "Technique", proficiency: "Project Experience", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro"], lenses: ["comp-bio"] },
+      { name: "PostgreSQL", kind: "Tool", proficiency: "Project Experience", projectSlugs: ["synteny"], lenses: ["comp-bio"] },
+      { name: "Neo4j", kind: "Tool", proficiency: "Project Experience", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio"] },
+      { name: "FAISS", kind: "Library", proficiency: "Project Experience", projectSlugs: ["pharmix-analyzer"], lenses: ["comp-bio", "ai-eval"] },
+      { name: "DuckDB", kind: "Tool", proficiency: "Project Experience", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
+      { name: "Scikit-learn", kind: "Library", proficiency: "Project Experience", projectSlugs: ["sutrix"], lenses: ["comp-bio"] },
+      { name: "Git", kind: "Tool", proficiency: "Practical Experience", projectSlugs: ["sutrix", "pharmix-analyzer", "synteny", "bindlab", "biotool-pro", "bioforge"], lenses: ["comp-bio", "ai-eval"] },
+      { name: "GitHub Actions", kind: "Tool", proficiency: "Project Experience", projectSlugs: ["sutrix"], lenses: ["comp-bio", "ai-eval"] },
+      { name: "Docker", kind: "Tool", proficiency: "Familiarity / Currently Learning", projectSlugs: ["sutrix", "synteny"], lenses: ["comp-bio"] },
     ],
   },
 ];
 
-export const EXPLORE_DIRECTIONS = [
-  { code: "01", title: "AI-Assisted Drug Discovery", note: "Generative & predictive workflows anchored in medicinal chemistry constraints." },
-  { code: "02", title: "Protein Structure Prediction", note: "Language-model folding confidence analysis and target pocket validation." },
-  { code: "03", title: "Molecular Docking & Binding Analysis", note: "Reproducible receptor–ligand pose evaluation and scoring." },
-  { code: "04", title: "Computational Toxicology", note: "Automated ADMET & toxicological dataset harmonization." },
-  { code: "05", title: "QSAR Modelling", note: "Transparent descriptor selection and domain-of-applicability pipelines." },
-  { code: "06", title: "Biomedical Knowledge Graphs", note: "Multi-hop entity linking across literature, pathways, and clinical trials." },
-  { code: "07", title: "Transcriptomic Data Analysis", note: "Differential expression signature matching and perturbation reversal." },
-  { code: "08", title: "Biological System Simulation", note: "Unit-safe ODE kinetics and numerical solvers in Rust." },
-  { code: "09", title: "Scientific Data Engineering", note: "Columnar storage, provenance tracking, and CI-verified curation." },
-  { code: "10", title: "Computational Pharmacology", note: "Connecting pharmacokinetic math with mechanistic simulation." },
+export const CAREER_INTERESTS: CareerInterestArea[] = [
+  {
+    code: "TRACK 01",
+    title: "Bioinformatics & Computational Biology",
+    summary: "Applying sequence processing, structural workflows, and biological data pipelines to research questions.",
+    targetRoles: [
+      "Junior Bioinformatics Analyst",
+      "Research Assistant",
+      "Computational Biology Intern",
+    ],
+  },
+  {
+    code: "TRACK 02",
+    title: "Pharmaceutical R&D & Cheminformatics",
+    summary: "Bridging B.Pharm medicinal chemistry & QA rigor with descriptor curation, QSAR readiness, and docking tools.",
+    targetRoles: [
+      "Junior Cheminformatics Analyst",
+      "Pharmaceutical Data Analyst",
+      "Computational Drug Discovery Assistant",
+    ],
+  },
+  {
+    code: "TRACK 03",
+    title: "Scientific Software Development",
+    summary: "Building reproducible Python/TypeScript/Rust interfaces, data pipelines, and biomedical evaluation tools.",
+    targetRoles: [
+      "Scientific Software Developer",
+      "Python Developer",
+      "Biomedical Data Tools Developer",
+    ],
+  },
+];
+
+export const CURRENTLY_EXPLORING = [
+  {
+    code: "01",
+    title: "AI-Assisted Drug Discovery",
+    note: "Exploring generative & predictive ligand evaluation anchored in medicinal chemistry constraints.",
+  },
+  {
+    code: "02",
+    title: "Protein Structure & Molecular Interaction Analysis",
+    note: "Inspecting pLDDT confidence bounds, binding-pocket estimation, and receptor–ligand poses.",
+  },
+  {
+    code: "03",
+    title: "Biomedical AI & Knowledge Graphs",
+    note: "Connecting literature retrieval, entity extraction, and graph traversal for hypothesis building.",
+  },
+  {
+    code: "04",
+    title: "QSAR & Computational Toxicology",
+    note: "Studying dataset harmonization, descriptor selection, and domain-of-applicability checks.",
+  },
+  {
+    code: "05",
+    title: "RNA-seq & Transcriptomic Analysis",
+    note: "Learning differential gene-expression signature matching and perturbation reversal concepts.",
+  },
 ];
 
 export const PODCAST_NOTES = {
@@ -1063,6 +1172,6 @@ export const PODCAST_NOTES = {
     "Archived episodes exploring synthetic biology, molecular & cellular biology, biotechnology, and AI-driven computational drug discovery in natural spoken English.",
   spotifyUrl: "https://open.spotify.com/show/2Q4W0bwWtDC7F7mcLt6W2S",
   spotifyEmbedUrl: "https://open.spotify.com/embed/show/2Q4W0bwWtDC7F7mcLt6W2S?utm_source=oembed",
-  appleUrl: null as string | null, // Add verified Apple Podcasts URL only when live (previous directory link returned 404)
-  audioClipUrl: null as string | null, // Optional local MP3 clip in public/audio/
+  appleUrl: null as string | null,
+  audioClipUrl: null as string | null,
 };

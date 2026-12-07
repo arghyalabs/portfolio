@@ -75,6 +75,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <span>{project.primaryCategory}</span>
             <span>•</span>
             <span className="text-emerald-signal">{project.reproStatus}</span>
+            <span>•</span>
+            <span>{project.operationalStatus}</span>
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl text-ink tracking-tight">{project.fullName}</h1>
           <p className="text-base text-ink-secondary max-w-3xl leading-relaxed">{project.shortDescription}</p>
@@ -164,6 +166,31 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* My Contribution & Technical Approach */}
+        <section className="border border-emerald-signal/35 bg-surface p-5 space-y-3">
+          <h2 className="font-mono text-[11px] uppercase tracking-widest text-emerald-signal font-semibold">
+            My Contribution &amp; Technical Approach
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-ink-secondary leading-relaxed">
+            <div>
+              <span className="font-mono text-[10px] uppercase text-ink-muted block mb-1">My Contribution</span>
+              <p>{project.contribution.myContribution}</p>
+            </div>
+            <div>
+              <span className="font-mono text-[10px] uppercase text-ink-muted block mb-1">Scientific Methodology</span>
+              <p>{project.contribution.scientificMethodology}</p>
+            </div>
+            <div>
+              <span className="font-mono text-[10px] uppercase text-ink-muted block mb-1">Evidence</span>
+              <p>{project.contribution.evidence}</p>
+            </div>
+            <div>
+              <span className="font-mono text-[10px] uppercase text-ink-muted block mb-1">Future Improvements</span>
+              <p>{project.contribution.futureImprovements}</p>
+            </div>
+          </div>
         </section>
 
         {/* Concepts & Stack */}

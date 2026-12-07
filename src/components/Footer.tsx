@@ -23,6 +23,21 @@ export function Footer() {
             Credentials
           </a>
           <a
+            href="/resume/arghya-ghosh-cv.pdf"
+            download
+            className="text-clinical hover:underline transition-colors"
+          >
+            Resume PDF
+          </a>
+          {PROFILE.email && (
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="hover:text-ink transition-colors"
+            >
+              Email
+            </a>
+          )}
+          <a
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
